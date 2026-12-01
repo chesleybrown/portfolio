@@ -144,6 +144,10 @@ The shot row breaks out of the column and scrolls sideways. Each frame is `min(8
 
 In-page links clear the sticky header with `scroll-padding-top: calc(64px + env(safe-area-inset-top))`.
 
+### Sandbox cards
+
+The "Sandbox, Arcade and Battleship" section is a bento of cards, not a list. Each card is a looping clip from the game's own What's New media (`web/scuttle/media/clips/`), Night raised behind the words, a Night line hairline. One of the game's HUD icons (`web/scuttle/glyphs/`, drawn pixelated) sits on the clip's bottom edge like a button on the game's tray. From 1000px the cards span 7+5, 4+4+4 and 5+7 of 12 columns, with one clip height so titles line up; from 720px two columns; one column on a phone. The no-ads promise closes the grid as a plain row under a Sunset rule. Clips play only while on screen (`web/scuttle/clips.js`) and never under reduced motion.
+
 ## Elevation & Depth
 
 The page is flat. Depth is the night getting a hairline, and one stamped shadow.

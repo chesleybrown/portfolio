@@ -161,6 +161,7 @@
 	<script defer src="/_vercel/insights/script.js"></script>
 	<script defer src="/_vercel/speed-insights/script.js"></script>
 	<script defer src="/js/x-pixel.js"></script>
+	<script defer src="/scuttle/clips.js"></script>
 </head>
 <body>
 	<a class="skip" href="#trailer">Skip to the trailer</a>
@@ -286,38 +287,97 @@
 		<section class="block" id="play" aria-labelledby="play-h">
 			<div class="wrap">
 				<h2 id="play-h">Sandbox, Arcade and Battleship</h2>
-				<div class="feats">
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/boat.png" width="40" height="32" alt=""></span>58 hulls, one drawer</h3>
-						<p>Dinghies and tugs, galleons, container ships, aircraft carriers, supertankers, an oil rig with a live well, a toxic waste barge, and the Titanic with her sisters Britannic and Lusitania. Drag one out of the boat drawer and drop it anywhere: in the sky, on the water, or under it. The sea keeps running while you browse.</p>
+				<div class="bento">
+					<article class="card card--hull">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/drawer.webp" width="960" height="400" aria-label="The boat drawer open on the Capital tab while the sea keeps running above it.">
+								<source src="/scuttle/media/clips/drawer.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/boat.png" width="40" height="32" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>58 hulls, one drawer</h3>
+							<p>Dinghies and tugs, galleons, container ships, aircraft carriers, supertankers, an oil rig with a live well, a toxic waste barge, and the Titanic with her sisters Britannic and Lusitania. Drag one out of the boat drawer and drop it anywhere: in the sky, on the water, or under it.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/fire.png" width="36" height="36" alt=""></span>Flood, burn, split, capsize</h3>
-						<p>Every hull is cells. Wood splinters, steel buckles, and water rushes into whatever you open. Arrows, missiles, torpedoes, lasers, bombs, mines, TNT, asteroids, and a nuke. Blasts throw shrapnel and sparks, fuel drums go off, and spilled oil burns on the sea. Storms, hurricanes, tornadoes and fog sink them too.</p>
+					<article class="card card--burn">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/blasts.webp" width="960" height="400" aria-label="A blast throwing shrapnel and black smoke off a burning boat by a harbour.">
+								<source src="/scuttle/media/clips/blasts.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/fire.png" width="36" height="36" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>Flood, burn, split, capsize</h3>
+							<p>Every hull is cells. Wood splinters, steel buckles, and water rushes into whatever you open. Arrows, missiles, torpedoes, lasers, bombs, mines, TNT, asteroids and a nuke. Blasts throw shrapnel, fuel drums go off, and spilled oil burns on the sea.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/tsunami.png" width="36" height="36" alt=""></span>Tsunamis, lava and slime</h3>
-						<p>Split the seafloor and a wave rolls out both ways, carrying boats up and over its crest. Pour lava on a deck and watch it melt through. Purple slime floats, sticks to hulls and traps missiles until they go off.</p>
+					<article class="card card--wave">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/tsunami.webp" width="960" height="400" aria-label="A bubble column rising from the cracked seafloor under a cruise ship.">
+								<source src="/scuttle/media/clips/tsunami.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/tsunami.png" width="36" height="36" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>Tsunamis, lava and slime</h3>
+							<p>Split the seafloor and a wave rolls out both ways, carrying boats over its crest. Lava melts through decks. Purple slime sticks to hulls and traps missiles until they go off.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/rewind.png" width="36" height="36" alt=""></span>Hold to rewind</h3>
-						<p>Made a mess? Hold the rewind button and the sandbox runs backwards, up to 30 seconds, so you can try that sinking again another way.</p>
+					<article class="card card--rewind">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/rewind.webp" width="960" height="400" aria-label="The rewind banner counting back the seconds over a calm sea.">
+								<source src="/scuttle/media/clips/rewind.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/rewind.png" width="36" height="36" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>Hold to rewind</h3>
+							<p>Made a mess? Hold rewind and the sandbox runs backwards, up to 30 seconds, so you can sink it again another way.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/sailor.png" width="24" height="40" alt=""></span>A crew worth saving</h3>
-						<p>Sailors have personalities. They cover up in the rain, shiver in the snow and jump when lightning strikes. When someone goes overboard, the crew throws a lifebuoy or rows out in a lifeboat. Drop sailors and divers anywhere from the Crew tab.</p>
+					<article class="card card--crew">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/rescue.webp" width="960" height="400" aria-label="A sailor on a tug throwing a lifebuoy line to a swimmer.">
+								<source src="/scuttle/media/clips/rescue.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/sailor.png" width="24" height="40" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>A crew worth saving</h3>
+							<p>Sailors cover up in the rain, shiver in the snow and jump at lightning. When someone goes overboard, the crew throws a lifebuoy or rows out in a lifeboat.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/gull.png" width="48" height="30" alt=""></span>A sea that's alive</h3>
-						<p>Gulls land on boats and dive for fish, dolphins leap, whales blow, and sharks hunt anyone who falls in. Something huge waits deeper down. Every game brings a new seafloor and a new coast on the horizon: volcanoes, icebergs, jungles or a city at night.</p>
+					<article class="card card--sea">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/gulls.webp" width="960" height="400" aria-label="Seagulls landing on a working boat's deck and crane.">
+								<source src="/scuttle/media/clips/gulls.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/gull.png" width="48" height="30" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>A sea that's alive</h3>
+							<p>Gulls land on boats and dive for fish, dolphins leap, whales blow, and sharks hunt anyone who falls in. Something huge waits deeper down. Every game brings a new seafloor and a new coast: volcanoes, icebergs, jungles or a city at night.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/players.png" width="36" height="36" alt=""></span>Solo, or up to 4 players</h3>
-						<p>Play Arcade on your own, or take on a Deckhand, Captain or Admiral bot in Versus or Battleship, right on your device with no internet needed. Or play co-op, Versus and Battleship with 2-4 people over Game Center or nearby Wi-Fi. In Battleship, fleets hide in fog and every shot blows a hole in it. 8 Game Center leaderboards.</p>
+					<article class="card card--play">
+						<div class="card-media">
+							<video class="clip" muted loop playsinline preload="none" poster="/scuttle/media/clips/coop.webp" width="960" height="400" aria-label="Four-player co-op Arcade in a storm, the weapon tray along the bottom.">
+								<source src="/scuttle/media/clips/coop.mp4" type="video/mp4">
+							</video>
+							<span class="glyph"><img src="/scuttle/glyphs/players.png" width="36" height="36" alt=""></span>
+						</div>
+						<div class="card-body">
+							<h3>Solo, or up to 4 players</h3>
+							<p>Play Arcade on your own, or take on a Deckhand, Captain or Admiral bot in Versus or Battleship, with no internet needed. Or play co-op, Versus and Battleship with 2-4 people over Game Center or nearby Wi-Fi, where fleets hide in fog and every shot blows a hole in it.</p>
+						</div>
 					</article>
-					<article class="feat">
-						<h3><span class="glyph"><img src="/scuttle/glyphs/check.png" width="36" height="36" alt=""></span>No ads. No analytics.</h3>
-						<p>One purchase. No accounts for solo play, no purchases inside the app, nothing tracking you. Online play is Apple's Game Center. Nearby play never leaves the room.</p>
+					<article class="card card--promise">
+						<span class="glyph"><img src="/scuttle/glyphs/check.png" width="36" height="36" alt=""></span>
+						<div class="card-body">
+							<h3>No ads. No analytics.</h3>
+							<p>One purchase. No accounts for solo play, no purchases inside the app, nothing tracking you. Online play is Apple's Game Center. Nearby play never leaves the room.</p>
+						</div>
 					</article>
 				</div>
 			</div>

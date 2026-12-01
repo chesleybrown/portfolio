@@ -257,34 +257,52 @@ a:focus-visible {
 	color: var(--ink-2);
 }
 
-.feats {
+/* The sandbox, as a grid of looping clips from the game's own What's New.
+   Each card wears one of the game's HUD icons, sat on the edge of the clip
+   like a button on the game's tray. */
+
+.bento {
 	display: grid;
-	gap: 32px 48px;
+	gap: 16px;
 	margin-top: 28px;
 }
 
-.feat { margin: 0; }
-
-.feat h3 {
-	margin: 0 0 8px;
-	font: 700 22px/1.45 var(--display);
-	letter-spacing: -0.02em;
-	text-wrap: balance;
-}
-
-/* The game's own pixel icons (HUD and sprite art), drawn at whole-pixel scale. */
-.feat h3:has(.glyph) {
+.card {
 	display: flex;
-	align-items: center;
-	gap: 14px;
+	flex-direction: column;
+	margin: 0;
+	background: var(--night-2);
+	border: 1px solid var(--night-3);
 }
+
+.card-media {
+	position: relative;
+	aspect-ratio: 12 / 5;
+	background: var(--night);
+}
+
+.clip {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.card--crew .clip { object-position: 85% 50%; }
+.card--rewind .clip { object-position: 70% 50%; }
 
 .glyph {
-	flex: none;
+	position: absolute;
+	left: 20px;
+	bottom: 0;
+	transform: translateY(50%);
 	display: grid;
 	place-items: center;
-	width: 48px;
-	height: 48px;
+	width: 60px;
+	height: 60px;
+	background: var(--night);
+	border: 2px solid var(--night-3);
+	box-shadow: 3px 3px 0 var(--night);
 }
 
 .glyph img {
@@ -292,9 +310,43 @@ a:focus-visible {
 	image-rendering: pixelated;
 }
 
-.feat p {
+.card-body {
+	padding: 42px 22px 24px;
+}
+
+.card h3 {
+	margin: 0 0 8px;
+	font: 700 22px/1.35 var(--display);
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.card p {
 	margin: 0;
-	max-width: 46ch;
+	max-width: 52ch;
+}
+
+/* The promise card has no clip: the icon sits beside the words. */
+.card--promise {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 20px;
+	padding: 24px 22px;
+	border-color: transparent;
+	border-top: 2px solid var(--orange);
+	background: transparent;
+}
+
+.card--promise .glyph {
+	position: static;
+	flex: none;
+	transform: none;
+}
+
+.card--promise .card-body { padding: 4px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+	.clip { pointer-events: none; }
 }
 
 .facts {
@@ -431,7 +483,8 @@ a:focus-visible {
 .dock .store img { height: 40px; }
 
 @media (min-width: 720px) {
-	.feats { grid-template-columns: 1fr 1fr; }
+	.bento { grid-template-columns: 1fr 1fr; }
+	.card--hull, .card--promise { grid-column: 1 / -1; }
 	.maker { grid-template-columns: 96px 1fr; }
 	.notes-list li {
 		grid-template-columns: 12rem 1fr;
@@ -449,4 +502,21 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
+}
+
+/* Wide: a bento, not a list. Big clips for the drawer and the multiplayer,
+   three tall ones in the middle row. */
+@media (min-width: 1000px) {
+	.bento {
+		grid-template-columns: repeat(12, 1fr);
+		gap: 20px;
+	}
+	.card--hull { grid-column: span 7; }
+	.card--burn { grid-column: span 5; }
+	.card--wave, .card--rewind, .card--crew { grid-column: span 4; }
+	.card--sea { grid-column: span 5; }
+	.card--play { grid-column: span 7; }
+	.card--promise { grid-column: 1 / -1; }
+	/* One media height for every clip, so glyphs and titles line up across a row. */
+	.card-media { aspect-ratio: auto; height: 270px; }
 }
