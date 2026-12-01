@@ -289,7 +289,7 @@ a:focus-visible {
 }
 
 .card--crew .clip { object-position: 85% 50%; }
-.card--rewind .clip { object-position: 70% 50%; }
+.card--rewind .clip { object-position: 50% 75%; }
 
 .glyph {
 	position: absolute;
@@ -326,27 +326,174 @@ a:focus-visible {
 	max-width: 52ch;
 }
 
-/* The promise card has no clip: the icon sits beside the words. */
-.card--promise {
+.card--wave .clip { object-position: 20% 50%; }
+
+/* The promise card: a quiet harbour that a pile of fake mobile-game ads
+   piles onto, then sinks out of. The ads are a picture (aria-hidden), so
+   they are allowed to be loud and off-brand. That's the joke. */
+.ads-stage { container-type: inline-size; }
+
+.ads-clip { position: absolute; inset: 0; overflow: hidden; }
+
+.ads-bg,
+.ads-sea {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 100%;
+}
+
+/* The same picture again, cut at the waterline and laid over the ads,
+   so they go under the sea instead of past it. */
+.ads-sea { clip-path: inset(87% 0 0 0); }
+
+.ads { position: absolute; inset: 0; }
+
+.ad {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.3em;
+	padding: 0.7em 1em;
+	border-radius: 0.9em;
+	font: 800 clamp(9px, 2.1cqw, 15px)/1.15 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+	text-align: center;
+	color: #222;
+	background: #fff;
+	box-shadow: 0 0.5em 1.4em rgb(0 0 0 / 0.45);
+	opacity: 0;
+	animation: ad-life 10s cubic-bezier(.3, .7, .4, 1) infinite both paused;
+}
+
+.ads-stage.is-playing .ad { animation-play-state: running; }
+
+.ad small { font: 700 0.75em/1.2 Arial, sans-serif; opacity: 0.75; }
+
+.ad-btn {
+	padding: 0.35em 1em;
+	border-radius: 999px;
+	color: #fff;
+	background: #19b34a;
+	box-shadow: 0 0.2em 0 #0d7a30;
+}
+
+.ad--modal {
+	left: 30%;
+	top: 16%;
+	width: 40%;
+	padding: 1.4em 1em 1.1em;
+	font-size: clamp(10px, 2.5cqw, 18px);
+	background: linear-gradient(#fff, #e8ecff);
+	animation-delay: 0.7s;
+}
+
+.ad-x {
+	position: absolute;
+	top: 0.35em;
+	right: 0.5em;
+	font-size: 0.55em;
+	opacity: 0.35;
+}
+
+.ad-timer {
+	padding: 0.2em 0.8em;
+	border-radius: 999px;
+	color: #fff;
+	background: #e2264d;
+}
+
+.ad--gems {
+	left: 4%;
+	top: 8%;
+	rotate: -5deg;
+	color: #fff;
+	background: linear-gradient(#8f3cff, #5b12d6);
+	animation-delay: 0s;
+}
+
+.ad--yacht {
+	right: 4%;
+	top: 7%;
+	rotate: 4deg;
+	color: #3a2500;
+	background: linear-gradient(#ffe45c, #ffb703);
+	animation-delay: 0.35s;
+}
+
+.ad--coins {
+	left: 6%;
+	top: 47%;
+	rotate: 3deg;
+	background: linear-gradient(#fff6d8, #ffd66b);
+	animation-delay: 1.05s;
+}
+
+.ad--rate {
+	right: 6%;
+	top: 45%;
+	rotate: -3deg;
+	animation-delay: 1.4s;
+}
+
+.ad--offer {
+	left: 36%;
+	top: 58%;
+	rotate: -2deg;
+	color: #fff;
+	background: linear-gradient(#ff5a5a, #c9182f);
+	animation-delay: 2.1s;
+}
+
+.ad--spin {
+	left: 22%;
+	top: 30%;
+	rotate: 6deg;
+	color: #fff;
+	background: radial-gradient(circle at 30% 30%, #ffb347, #ff5e00);
+	animation-delay: 2.45s;
+}
+
+.ad-stars { color: #ffb400; letter-spacing: 0.08em; }
+
+.ad--banner {
+	left: 3%;
+	right: 3%;
+	bottom: 15%;
 	flex-direction: row;
-	align-items: flex-start;
-	gap: 20px;
-	padding: 24px 22px;
-	border-color: transparent;
-	border-top: 2px solid var(--orange);
-	background: transparent;
+	justify-content: space-between;
+	padding: 0.55em 0.9em;
+	border-radius: 0.4em;
+	background: #fff;
+	animation-delay: 1.75s;
 }
 
-.card--promise .glyph {
-	position: static;
-	flex: none;
-	transform: none;
+.ad--banner small {
+	padding: 0.1em 0.4em;
+	border-radius: 0.3em;
+	color: #fff;
+	background: #f2a900;
+	opacity: 1;
 }
 
-.card--promise .card-body { padding: 4px 0 0; }
+/* Pop in, sit there being annoying, shudder, then sink. */
+@keyframes ad-life {
+	0% { opacity: 0; transform: scale(0.5); }
+	3% { opacity: 1; transform: scale(1.08); }
+	5% { transform: scale(1); }
+	36% { transform: translateY(0) rotate(0); }
+	38% { transform: translateY(0) rotate(-4deg); }
+	40% { transform: translateY(0) rotate(4deg); }
+	42% { transform: translateY(-4%) rotate(0); }
+	56% { opacity: 1; transform: translateY(260%) rotate(18deg); }
+	57%, 100% { opacity: 0; transform: translateY(260%) rotate(18deg); }
+}
 
 @media (prefers-reduced-motion: reduce) {
 	.clip { pointer-events: none; }
+	.ad { animation: none; opacity: 0; }
 }
 
 .facts {
@@ -516,7 +663,15 @@ a:focus-visible {
 	.card--wave, .card--rewind, .card--crew { grid-column: span 4; }
 	.card--sea { grid-column: span 5; }
 	.card--play { grid-column: span 7; }
-	.card--promise { grid-column: 1 / -1; }
+	.card--promise {
+		grid-column: 1 / -1;
+		flex-direction: row;
+	}
+	.card--promise .card-media { flex: 0 0 58.4%; }
+	.card--promise .glyph { left: auto; right: -31px; bottom: auto; top: 50%; transform: translateY(-50%); }
+	.card--promise .card-body { padding-left: 56px; }
+	.card--promise .card-body { align-self: center; padding: 24px 32px; }
+	.card--rewind .clip { object-position: 50% 30%; }
 	/* One media height for every clip, so glyphs and titles line up across a row. */
 	.card-media { aspect-ratio: auto; height: 270px; }
 }
