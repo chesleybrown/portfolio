@@ -176,7 +176,7 @@ The way back to the portfolio is a text link, not a button.
 
 ### Cards / Containers
 
-No cards. A fact is a heading and a paragraph, or a row with a hairline. The price is a heading, "$1.99, once.", then a short list.
+No cards. A fact is a heading and a paragraph, or a row with a hairline. The price is a heading, "$2.99, once.", then a short list.
 
 ### Navigation
 
