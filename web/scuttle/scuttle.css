@@ -368,7 +368,9 @@ a:focus-visible {
 	animation: ad-life 10s cubic-bezier(.3, .7, .4, 1) infinite both paused;
 }
 
-.ads-stage.is-playing .ad { animation-play-state: running; }
+.ads-stage.is-playing .ad,
+.ads-stage.is-playing .ad::after,
+.ads-stage.is-playing .boom { animation-play-state: running; }
 
 .ad small { font: 700 0.75em/1.2 Arial, sans-serif; opacity: 0.75; }
 
@@ -478,22 +480,68 @@ a:focus-visible {
 	opacity: 1;
 }
 
-/* Pop in, sit there being annoying, shudder, then sink. */
+/* Pop in, sit there being annoying, get blown up, then sink burnt. */
 @keyframes ad-life {
 	0% { opacity: 0; transform: scale(0.5); }
 	3% { opacity: 1; transform: scale(1.08); }
 	5% { transform: scale(1); }
-	36% { transform: translateY(0) rotate(0); }
-	38% { transform: translateY(0) rotate(-4deg); }
-	40% { transform: translateY(0) rotate(4deg); }
-	42% { transform: translateY(-4%) rotate(0); }
-	56% { opacity: 1; transform: translateY(260%) rotate(18deg); }
-	57%, 100% { opacity: 0; transform: translateY(260%) rotate(18deg); }
+	37% { transform: translate(0, 0) rotate(0); }
+	38% { transform: translate(-3%, -10%) rotate(-7deg) scale(1.05); }
+	39.5% { transform: translate(3%, -16%) rotate(6deg); }
+	41% { transform: translate(0, -18%) rotate(-3deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+	56% { opacity: 1; transform: translate(4%, 270%) rotate(24deg); }
+	57%, 100% { opacity: 0; transform: translate(4%, 270%) rotate(24deg); }
+}
+
+/* Scorch: a dark wash over the ad from the moment it's hit. */
+.ad::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(circle at 50% 55%, #1a0d05 0 35%, #3a1d0b 70%, #5a2c10);
+	opacity: 0;
+	mix-blend-mode: multiply;
+	animation: ad-scorch 10s linear infinite both paused;
+	animation-delay: inherit;
+	pointer-events: none;
+}
+
+@keyframes ad-scorch {
+	0%, 37.6% { opacity: 0; }
+	38.4%, 100% { opacity: 0.85; }
+}
+
+/* The game's own large explosion strip (12 frames of 96 px), played once
+   over each ad when it's hit. */
+.boom {
+	position: absolute;
+	z-index: 2;
+	left: 50%;
+	top: 50%;
+	width: 10em;
+	aspect-ratio: 1;
+	translate: -50% -60%;
+	background: url("/scuttle/glyphs/explosion.png") 0 0 / 1200% 100% no-repeat;
+	image-rendering: pixelated;
+	opacity: 0;
+	animation: ad-boom 10s infinite both paused;
+	animation-delay: inherit;
+	pointer-events: none;
+}
+
+.ad--modal .boom, .ad--banner .boom { width: 13em; }
+
+@keyframes ad-boom {
+	0%, 37.2% { opacity: 0; background-position: 0 0; }
+	37.3% { opacity: 1; background-position: 0 0; animation-timing-function: steps(11, jump-none); }
+	44% { opacity: 1; background-position: 100% 0; }
+	44.1%, 100% { opacity: 0; background-position: 100% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.clip { pointer-events: none; }
-	.ad { animation: none; opacity: 0; }
+	.ad, .ad::after, .boom { animation: none; opacity: 0; }
 }
 
 .facts {
