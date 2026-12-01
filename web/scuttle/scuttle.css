@@ -272,6 +272,26 @@ a:focus-visible {
 	text-wrap: balance;
 }
 
+/* The game's own pixel icons (HUD and sprite art), drawn at whole-pixel scale. */
+.feat h3:has(.glyph) {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.glyph {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+}
+
+.glyph img {
+	display: block;
+	image-rendering: pixelated;
+}
+
 .feat p {
 	margin: 0;
 	max-width: 46ch;
