@@ -528,8 +528,8 @@ a:focus-visible {
 	}
 	.card--promise .card-media { flex: 0 0 58.4%; }
 	.card--promise .glyph { left: auto; right: -31px; bottom: auto; top: 50%; transform: translateY(-50%); }
-	.card--promise .card-body { padding-left: 56px; }
-	.card--promise .card-body { align-self: center; padding: 24px 32px; }
+	/* The glyph pokes 31px into the text column, so clear it on the left. */
+	.card--promise .card-body { align-self: center; padding: 24px 32px 24px 64px; }
 	.card--rewind .clip { object-position: 50% 30%; }
 	/* One media height for every clip, so glyphs and titles line up across a row. */
 	.card-media { aspect-ratio: auto; height: 270px; }
