@@ -18,15 +18,4 @@
 	}, { threshold: 0.35 });
 	clips.forEach(function (v) { seen.observe(v); });
 
-	// The ad pile in the no-ads card runs on CSS; this only starts it
-	// once it is on screen, so it begins with a clean harbour.
-	var stage = document.querySelector('.ads-stage');
-	if (stage && !still.matches) {
-		new IntersectionObserver(function (entries, obs) {
-			if (entries[0].isIntersecting) {
-				stage.classList.add('is-playing');
-				obs.disconnect();
-			}
-		}, { threshold: 0.5 }).observe(stage);
-	}
 })();

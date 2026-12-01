@@ -162,6 +162,7 @@
 	<script defer src="/_vercel/speed-insights/script.js"></script>
 	<script defer src="/js/x-pixel.js"></script>
 	<script defer src="/scuttle/clips.js"></script>
+	<script defer src="/scuttle/ads-scene.js"></script>
 </head>
 <body>
 	<a class="skip" href="#trailer">Skip to the trailer</a>
@@ -376,17 +377,7 @@
 						<div class="card-media ads-stage" role="img" aria-label="A pile of pop-up ads for gems, coins and fake prizes blown up one by one and sinking into a quiet harbour at night.">
 							<div class="ads-clip">
 							<img class="ads-bg" src="/scuttle/media/clips/harbour.webp" width="960" height="400" alt="" loading="lazy" decoding="async">
-							<div class="ads" aria-hidden="true">
-								<div class="ad ad--modal"><i class="boom"></i><span class="ad-x">✕</span><b>Watch an ad to keep playing</b><span class="ad-timer">0:30</span></div>
-								<div class="ad ad--gems"><i class="boom"></i><b>FREE GEMS!</b><span class="ad-btn">CLAIM NOW</span></div>
-								<div class="ad ad--yacht"><i class="boom"></i><b>YOU WON A YACHT!!</b><small>Tap to claim your prize</small></div>
-								<div class="ad ad--coins"><i class="boom"></i><small>BEST VALUE</small><b>500 coins</b><span class="ad-btn">$49.99</span></div>
-								<div class="ad ad--rate"><i class="boom"></i><b>Enjoying it?</b><span class="ad-stars">★★★★★</span><small>Rate us to keep playing</small></div>
-								<div class="ad ad--offer"><i class="boom"></i><small>SPECIAL OFFER</small><b>Ends in 23:59:58</b></div>
-								<div class="ad ad--spin"><i class="boom"></i><b>SPIN THE WHEEL!</b><small>1 free spin left</small></div>
-								<div class="ad ad--banner"><i class="boom"></i><small>Ad</small><b>Top 10 boat games you must try</b><span class="ad-btn">INSTALL</span></div>
-							</div>
-							<img class="ads-sea" src="/scuttle/media/clips/harbour.webp" width="960" height="400" alt="" loading="lazy" decoding="async">
+							<canvas class="ads-canvas" aria-hidden="true"></canvas>
 							</div>
 							<span class="glyph"><img src="/scuttle/glyphs/tnt.png" width="36" height="36" alt=""></span>
 						</div>
