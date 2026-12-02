@@ -10,7 +10,7 @@ web
 
 ## Users
 
-Someone on a phone, often in Safari, deciding whether to get a $1.99 game. They need to see the game, the price, and that it is a one-time purchase with no ads. **Inferred** from the page's job and from the note that the layout is a phone-first store visit.
+Someone on a phone, often in Safari, deciding whether to get a $2.99 game. They need to see the game, the price, and that it is a one-time purchase with no ads. **Inferred** from the page's job and from the note that the layout is a phone-first store visit.
 
 A player who already has Scuttle and needs a straight answer: sideways on purpose, how to speed it up, how to reset, why nearby or online play failed, where the licenses are. They email `me@chesleybrown.ca` when the FAQ is not enough.
 
@@ -20,7 +20,7 @@ Scuttle is a pixel-art boat-sinking physics sandbox for iPhone and iPad. This pa
 
 ## Positioning
 
-A $1.99 physics sandbox where you pick a boat and sink it. 54 hulls, including the Titanic. Water, fire, and explosions. Sandbox and Arcade. Co-op or Versus for 2–4 players over Game Center or nearby Wi-Fi. No ads, no in-app purchases, no analytics. Made by one developer. A neighboring "boat game" could not truthfully copy the hull count, the Titanic, the cell-based flooding, or the no-tracking claim.
+A $2.99 physics sandbox where you pick a boat and sink it. 58 hulls, including the Titanic. Water, fire, and explosions. Sandbox, Arcade and Battleship. Solo against on-device bots, or co-op, Versus and Battleship for 2–4 players over Game Center or nearby Wi-Fi. No ads, no in-app purchases, no analytics. Made by one developer. A neighboring "boat game" could not truthfully copy the hull count, the Titanic, the cell-based flooding, or the no-tracking claim.
 
 ## Operating Context
 
@@ -30,10 +30,10 @@ The page lives at `https://chesleybrown.ca/scuttle/` and is linked from Chesley'
 
 Confirmed from the shipping page and the brief:
 
-- 54 hulls: dinghies, tugs, galleons, container ships, aircraft carriers, supertankers, an oil rig with a live well, and the Titanic.
+- 58 hulls: dinghies, tugs, galleons, container ships, aircraft carriers, supertankers, an oil rig with a live well, a toxic waste barge, and the Titanic with Britannic and Lusitania.
 - Damage is cells. Wood splinters, steel buckles, water floods whatever you open. Weapons run from arrows through missiles, torpedoes, lasers, bombs, mines, TNT, and asteroids, up to a nuke. Storms, hurricanes, and tornadoes sink boats too.
-- Sandbox and Arcade. Co-op and Versus, 2–4 players. 8 Game Center leaderboards. Nearby play is peer-to-peer Wi-Fi and does not leave the room.
-- $1.99 once. iPhone and iPad. iOS 15 and iPadOS 15 or later. Landscape only, so the sea gets the width of the screen. Family Sharing. Rated 9+ for infrequent cartoon or fantasy violence.
+- Sandbox, Arcade and Battleship. Solo against Deckhand, Captain or Admiral bots, offline. Co-op, Versus and Battleship, 2–4 players. A 30 second sandbox rewind. A crew that rescues swimmers. Lava, slime and tsunamis. 8 Game Center leaderboards. Nearby play is peer-to-peer Wi-Fi and does not leave the room.
+- $2.99 once. iPhone and iPad. iOS 15 and iPadOS 15 or later. Landscape only, so the sea gets the width of the screen. Family Sharing. Rated 9+ for infrequent cartoon or fantasy violence.
 - Built in Swift and SwiftUI. Metal draws the water and sprites. Box2D for rigid bodies. Lockstep: every device runs the same simulation. No game server of Chesley's.
 - Solo play needs no account. Online play uses Apple's Game Center.
 
@@ -58,7 +58,7 @@ The page already shares the portfolio's night sea and sunset colors, and the CB 
 
 Real, in the repo:
 
-- Gameplay stills in `web/scuttle/media/` (tsunami, boat drawer, lava, Titanic split, co-op, versus, nuke, galleon, night storm, menu; the uncaptioned iPhone App Store shots from scuttle-sandbox's `Design/screenshots/store-raw/iphone/`), plus `poster.webp` and `trailer.mp4`.
+- Gameplay stills in `web/scuttle/media/` (tsunami, boat drawer, crew rescue, Titanic split, co-op, Battleship fog, nuke, oil fire, giant squid, menu; the uncaptioned iPhone App Store shots from scuttle-sandbox's `Design/screenshots/store-raw/iphone/`), plus `poster.webp` and `trailer.mp4`.
 - App icon `web/scuttle/icon.png`. Open graph image `web/scuttle/og.jpg`.
 - Official badge `web/scuttle/app-store-badge.svg`.
 
@@ -67,7 +67,7 @@ Not on hand, and must not be invented: testimonials, star ratings, press logos, 
 ## Product Principles
 
 - Show the game. The trailer and the shots are the point of the visit.
-- Say the concrete thing: 54 hulls, $1.99, the Titanic, no ads. Skip category language.
+- Say the concrete thing: 58 hulls, $2.99, the Titanic, no ads. Skip category language.
 - One purchase, nothing tracking you. Say it plainly.
 - The page is a store visit and a help page. It is not a launch site for a platform.
 - Do not claim proof you cannot show.
