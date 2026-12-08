@@ -3,6 +3,7 @@
     "buildCommand": "npm run postinstall",
     "outputDirectory": "web",
     "routes": [
+        { "src": "^/ads-media/(.*)$", "headers": { "Access-Control-Allow-Origin": "*", "X-Robots-Tag": "noindex" }, "continue": true },
         { "src": "^/index\\.html$", "status": 308, "headers": { "Location": "/" } },
         { "src": "^/scuttle/index\\.html$", "status": 308, "headers": { "Location": "/scuttle/" } },
         { "src": "^/scuttle$", "status": 308, "headers": { "Location": "/scuttle/" } },
