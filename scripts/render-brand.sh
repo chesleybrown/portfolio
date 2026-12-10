@@ -18,6 +18,7 @@ shot() { # src out width height [transparent]
 
 shot scripts/brand/icon.html "$TMP/icon-512.png" 512 512 transparent
 shot scripts/brand/og.html web/og-image.png 1200 630
+shot scripts/brand/scuttle-og.html "$TMP/scuttle-og.png" 1200 630
 
 python3 - "$TMP/icon-512.png" <<'PY'
 import sys
@@ -38,4 +39,9 @@ out(16, "web/favicon-16.png")
 out(180, "web/apple-touch-icon.png", bg=(11, 16, 38))
 src.save("web/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 PY
-echo "Wrote web/favicon.ico, favicon-16/32.png, apple-touch-icon.png, icon-192/512.png, og-image.png"
+
+# The Scuttle page's link preview. After changing it, bump ?v= on og.jpg in
+# web/scuttle/index.html: X and others cache cards by URL.
+python3 -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], quality=88, optimize=True, progressive=True)' \
+	"$TMP/scuttle-og.png" web/scuttle/og.jpg
+echo "Wrote web/favicon.ico, favicon-16/32.png, apple-touch-icon.png, icon-192/512.png, og-image.png, scuttle/og.jpg"
