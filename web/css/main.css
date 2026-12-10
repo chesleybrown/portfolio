@@ -400,7 +400,9 @@ section { position: relative; }
 .card.rentchek .card-art { order: -1; }
 .card.cue { background: linear-gradient(145deg, #2f6bff, #1b3fc2 55%, #3a1f9e); }
 .card.cue h3 { text-shadow: 4px 4px 0 rgba(0, 0, 0, .22); }
-.card.gemel p, .card.rentchek p, .card.cue p { color: rgba(255, 255, 255, .88); }
+.card.orchestra { background: linear-gradient(145deg, #1a2a8c, #0d1452 55%, #2a1670); }
+.card.orchestra h3 { text-shadow: 4px 4px 0 rgba(0, 0, 0, .22); }
+.card.gemel p, .card.rentchek p, .card.cue p, .card.orchestra p { color: rgba(255, 255, 255, .88); }
 
 .card-art { position: relative; }
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.5vw, 16px); align-items: end; }
@@ -462,6 +464,27 @@ section { position: relative; }
 	rotate: -3deg;
 }
 .panel .screen { position: absolute; inset: 0; background-size: cover; }
+/* Orchestra: Fountain's dashboard shot (it carries its own deep space
+   backdrop) with a draft agent's plan floating over it, and two of the
+   product's orbs drifting past, as on fountain.com/orchestra. */
+.stage-art { padding: clamp(24px, 4vw, 48px) 0 clamp(96px, 14vw, 170px); }
+.stage {
+	position: relative;
+	aspect-ratio: 1232 / 1060;
+	width: 88%; margin-left: auto;
+	border-radius: clamp(12px, 1.8vw, 22px);
+	overflow: hidden;
+	box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .15);
+}
+.stage .screen { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.stage-art .panel { width: 40%; aspect-ratio: 880 / 841; left: -3%; bottom: 0; }
+.stage-art .orb {
+	position: absolute; z-index: 1;
+	background-size: contain; background-repeat: no-repeat; background-position: center;
+	pointer-events: none;
+}
+.stage-art .orb:first-child { width: clamp(44px, 7vw, 84px); aspect-ratio: 1; top: 0; left: 4%; }
+.stage-art .orb:last-child { width: clamp(36px, 5.5vw, 66px); aspect-ratio: 1; right: -2%; bottom: 8%; }
 .float { animation: bob 5s ease-in-out infinite; animation-delay: calc(var(--f, 0) * -1.3s); }
 .phones .float:nth-child(2) { margin-bottom: 30px; }
 @keyframes bob { 50% { translate: 0 -10px; } }
