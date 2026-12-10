@@ -408,24 +408,24 @@ section { position: relative; }
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.5vw, 16px); align-items: end; }
 .device {
 	background: #0a0a0c;
-	padding: clamp(4px, .6vw, 7px) clamp(4px, .6vw, 7px) 0;
-	border-radius: clamp(18px, 2.6vw, 32px) clamp(18px, 2.6vw, 32px) 0 0;
-	aspect-ratio: 9 / 16;
+	padding: clamp(4px, .6vw, 7px);
+	border-radius: clamp(18px, 2.6vw, 32px);
 	overflow: hidden;
 	box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .6);
 }
 /* Phone screenshots are backgrounds, not <img>s: reader modes show every
-   image full width, and six tall phone screens made long empty stretches. */
-.device.shot { position: relative; }
+   image full width, and six tall phone screens made long empty stretches.
+   The screen takes the screenshot's own shape (--ar, set per card), so the
+   whole screen shows inside a full phone frame instead of being cut off at
+   the bottom. */
 .device.shot .screen {
-	position: absolute;
-	top: clamp(4px, .6vw, 7px); left: clamp(4px, .6vw, 7px); right: clamp(4px, .6vw, 7px); bottom: 0;
+	display: block;
+	aspect-ratio: var(--ar, 540 / 1119);
 	background-position: center top; background-size: cover; background-repeat: no-repeat;
-	border-radius: clamp(14px, 2.1vw, 26px) clamp(14px, 2.1vw, 26px) 0 0;
+	border-radius: clamp(14px, 2.1vw, 26px);
 }
-.device img { width: 100%; border-radius: clamp(14px, 2.1vw, 26px) clamp(14px, 2.1vw, 26px) 0 0; }
+.device img { width: 100%; border-radius: clamp(14px, 2.1vw, 26px); }
 .device.landscape {
-	aspect-ratio: auto;
 	padding: clamp(5px, .8vw, 9px);
 	border-radius: clamp(22px, 3vw, 40px);
 	transform: rotate(-3deg);
