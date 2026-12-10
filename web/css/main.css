@@ -400,7 +400,9 @@ section { position: relative; }
 .card.rentchek .card-art { order: -1; }
 .card.cue { background: linear-gradient(145deg, #2f6bff, #1b3fc2 55%, #3a1f9e); }
 .card.cue h3 { text-shadow: 4px 4px 0 rgba(0, 0, 0, .22); }
-.card.gemel p, .card.rentchek p, .card.cue p { color: rgba(255, 255, 255, .88); }
+.card.orchestra { background: linear-gradient(145deg, #5b3df0, #3a1f9e 55%, #1b3fc2); }
+.card.orchestra h3 { text-shadow: 4px 4px 0 rgba(0, 0, 0, .22); }
+.card.gemel p, .card.rentchek p, .card.cue p, .card.orchestra p { color: rgba(255, 255, 255, .88); }
 
 .card-art { position: relative; }
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.5vw, 16px); align-items: end; }
@@ -453,6 +455,21 @@ section { position: relative; }
 	position: absolute; top: clamp(18px, 2.2vw, 28px); left: 0; right: 0; bottom: 0;
 	background-position: left top; background-size: cover; background-repeat: no-repeat;
 }
+/* Orchestra has no screenshot to show, so the window holds a drawn
+   request-to-draft-to-publish flow instead. */
+.orch-art {
+	display: flex; flex-direction: column; gap: clamp(8px, 1.4vw, 14px);
+	padding: clamp(14px, 2.4vw, 28px); background: #f4f6fb; color: #1b2340;
+}
+.orch-ask {
+	padding: clamp(10px, 1.6vw, 18px); border-radius: 12px; background: #fff;
+	box-shadow: 0 0 0 1px #d6dcee; font-size: clamp(12px, 1.5vw, 17px); line-height: 1.4;
+}
+.orch-step {
+	padding: clamp(8px, 1.1vw, 12px) clamp(12px, 1.6vw, 18px); border-radius: 10px;
+	background: #e3e7f0; font-size: clamp(11px, 1.3vw, 15px); font-weight: 600;
+}
+.orch-step.live { background: #3a1f9e; color: #fff; }
 .panel {
 	position: absolute; left: -3%; bottom: 0;
 	width: 36%; aspect-ratio: 784 / 972;
