@@ -6,6 +6,8 @@
         { "src": "^/index\\.html$", "status": 308, "headers": { "Location": "/" } },
         { "src": "^/scuttle/index\\.html$", "status": 308, "headers": { "Location": "/scuttle/" } },
         { "src": "^/scuttle$", "status": 308, "headers": { "Location": "/scuttle/" } },
+        { "src": "^/scuttle/press$", "status": 308, "headers": { "Location": "/scuttle/press/" } },
+        { "src": "^/scuttle/press/index\\.html$", "status": 308, "headers": { "Location": "/scuttle/press/" } },
         { "src": "^/scuttle/privacy$", "status": 308, "headers": { "Location": "/scuttle/privacy.html" } },
         { "src": "^/SCUTTLE/?$", "status": 308, "headers": { "Location": "/scuttle/" }, "caseSensitive": true },
         { "handle": "filesystem" },
