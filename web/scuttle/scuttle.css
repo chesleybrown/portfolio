@@ -333,12 +333,27 @@ a:focus-visible {
 	text-wrap: balance;
 }
 
+/* On anything the site shows before the update that brings it is out.
+   Search for class="soon" and remove the labels once it is. */
+.soon {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 3px 9px;
+	background: var(--yellow);
+	color: var(--night);
+	font: 700 13px/1.3 var(--display);
+	letter-spacing: 0;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
 .card p {
 	margin: 0;
 	max-width: 52ch;
 }
 
 .card--wave .clip { object-position: 20% 50%; }
+.card--clips .clip { object-position: 0 50%; }
 
 /* The promise card: a quiet harbour that fake mobile-game ads pile onto,
    until each one is blown to pixels and sinks. Drawn by
@@ -502,7 +517,7 @@ a:focus-visible {
 
 @media (min-width: 720px) {
 	.bento { grid-template-columns: 1fr 1fr; }
-	.card--hull, .card--promise { grid-column: 1 / -1; }
+	.card--hull, .card--campaign, .card--promise { grid-column: 1 / -1; }
 	.maker { grid-template-columns: 96px 1fr; }
 	.notes-list li {
 		grid-template-columns: 12rem 1fr;
@@ -522,8 +537,8 @@ a:focus-visible {
 	html { scroll-behavior: auto; }
 }
 
-/* Wide: a bento, not a list. Big clips for the drawer and the multiplayer,
-   three tall ones in the middle row. */
+/* Wide: a bento, not a list. Big clips for the drawer and the Campaign,
+   then two rows of three. */
 @media (min-width: 1000px) {
 	.bento {
 		grid-template-columns: repeat(12, 1fr);
@@ -531,9 +546,10 @@ a:focus-visible {
 	}
 	.card--hull { grid-column: span 7; }
 	.card--burn { grid-column: span 5; }
-	.card--wave, .card--rewind, .card--crew { grid-column: span 4; }
-	.card--sea { grid-column: span 5; }
-	.card--play { grid-column: span 7; }
+	.card--build { grid-column: span 5; }
+	.card--campaign { grid-column: span 7; }
+	.card--wave, .card--rewind, .card--clips,
+	.card--crew, .card--sea, .card--play { grid-column: span 4; }
 	.card--promise {
 		grid-column: 1 / -1;
 		flex-direction: row;

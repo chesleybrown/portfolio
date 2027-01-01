@@ -59,6 +59,14 @@
 		.shots img { image-rendering: auto; width: 100%; }
 		video { width: 100%; border-radius: 12px; border: 1px solid var(--night-3); background: #000; }
 		.quote { border-left: 4px solid var(--pink); padding-left: 16px; color: var(--ink-2); }
+		.new-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 20px; margin-top: 20px; }
+		.new-grid video, .new-grid img { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--night-3); background: #000; }
+		.new-grid h3 { margin: 14px 0 6px; font-size: 20px; }
+		.new-grid p { margin: 0; font-size: 16px; line-height: 1.5; }
+		.press .soon, .press .out { display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: 999px; font: 700 13px/1.3 var(--display); white-space: nowrap; vertical-align: middle; }
+		.press .out { background: var(--night-3); color: var(--ink); }
+		.shots figure { margin: 0; }
+		.shots figcaption { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
 		@media (max-width: 820px) { .press-grid { grid-template-columns: 1fr; } .facts { position: static; } }
 	</style>
 </head>
@@ -78,7 +86,28 @@
 		<a class="ghost" href="mailto:me@chesleybrown.ca?subject=Scuttle%20press%20request">Request a promo code</a>
 	</div>
 
-	<div class="press-grid">
+	<section aria-labelledby="new-h">
+		<h2 id="new-h">What's new</h2>
+		<div class="new-grid">
+			<article>
+				<video muted loop playsinline controls preload="none" poster="/scuttle/media/clips/ship-builder.webp" width="960" height="400" aria-label="A ship being drawn in the sea: hull, cabin, funnel and sail, then launched."><source src="/scuttle/media/clips/ship-builder.mp4" type="video/mp4"></video>
+				<h3>Ship Builder <span class="out">Out now</span></h3>
+				<p>Draw your own ship right in the sea, block by block or with a magic wand that turns a sketch into a real hull. Wood burns, and concrete sits low in the water. Add sails, chimneys, flags, containers and cars, build with friends, then hit Launch and see if she floats. Players can keep up to 20 ships.</p>
+			</article>
+			<article>
+				<video muted loop playsinline controls preload="none" poster="/scuttle/media/clips/campaign.webp" width="960" height="400" aria-label="The Iron Galleon, a giant armored pirate ship, taking hits, then the Campaign map sliding from sunny islands to haunted ones."><source src="/scuttle/media/clips/campaign.mp4" type="video/mp4"></video>
+				<h3>The Campaign <span class="soon">Coming soon</span></h3>
+				<p>A sea map of 12 islands. Sink pirates and ghost ships, keep friendly boats safe, and face two giant bosses, alone or with a crew of up to four. Boss ships and weapon upgrades earned here carry over to the sandbox. It comes in the next update, at no extra cost.</p>
+			</article>
+			<article>
+				<img src="/scuttle/media/clips/recent-clips.webp" width="960" height="400" alt="The Recent Clips window, with clips of a longship, a tugboat, a superyacht and a galleon blowing up.">
+				<h3>Automatic clips <span class="soon">Coming soon</span></h3>
+				<p>The game films your best sinkings for you. Tap the camera to watch them back, then share one with a friend. Also in the next update.</p>
+			</article>
+		</div>
+	</section>
+
+	<div class="press-grid" style="margin-top:56px">
 		<aside class="facts" aria-label="Fact sheet">
 			<dl>
 				<dt>Developer</dt><dd>Chesley Brown, solo developer, Canada</dd>
@@ -86,7 +115,7 @@
 				<dt>Platforms</dt><dd>iPhone and iPad (iOS / iPadOS 15 or later), Mac (macOS 14 or later)</dd>
 				<dt>Price</dt><dd>US$2.99 / CA$3.99, one time<br><span class="pill">No ads. No in-app purchases.</span></dd>
 				<dt>Genre</dt><dd>Physics sandbox, simulation, arcade</dd>
-				<dt>Players</dt><dd>1 to 4. Solo Campaign, Arcade and bots (offline); Campaign crews, co-op and Versus over Game Center or nearby Wi-Fi with no internet needed</dd>
+				<dt>Players</dt><dd>1 to 4. Solo Arcade and bots (offline); co-op and Versus over Game Center or nearby Wi-Fi with no internet needed. Campaign, solo or with a crew: coming soon</dd>
 				<dt>Languages</dt><dd>English, French, German, Spanish, Italian, Brazilian Portuguese, Japanese, Korean, Traditional Chinese</dd>
 				<dt>Rating</dt><dd>9+ (cartoon or fantasy violence)</dd>
 				<dt>Privacy</dt><dd>No tracking, analytics or ad SDKs. The app stores game data only (gameplay content and a player ID), to run its features. <a href="/scuttle/privacy.html">Privacy policy</a></dd>
@@ -101,19 +130,22 @@
 			<h2 style="margin-top:0">Description</h2>
 			<p>Scuttle is a sandbox about one question: what does it take to sink this boat? Drag any of more than 60 hulls out of the boat drawer, from a log raft and a banana boat to a Viking longship, a galleon, an aircraft carrier and the Titanic, and drop it into a living pixel-art sea.</p>
 			<p>Every hull is built from destructible cells. Wood splinters, steel buckles, and water rushes into whatever you open up, so ships list, roll, break in two and go down for real, compartment by compartment, while the crew scramble on deck. Paint water, lava, oil, slime and snow straight onto the world, then reach for torpedoes, lasers, naval mines, TNT, a tsunami, a tornado or a nuke.</p>
-			<p>Then there is the Campaign: a sea map of 12 islands, where you sink pirates and ghost ships, keep friendly boats safe and face two giant bosses, the armored Iron Galleon and the Leviathan, a ghost ship inside a sea monster's bones. Beat a boss and its ship is yours in the sandbox, along with the weapon upgrades you earned on the way. Sail it alone or with a crew of up to four.</p>
-			<p>It is a one-time purchase with the whole game included. There are no ads, no in-app purchases and no timers. Boat skins, crew hats, avatars and weapon upgrades are earned by playing, never sold.</p>
+			<p>Nothing in the drawer you like? Build your own ship, right there in the sea, from wood, steel, plastic and concrete, then launch her and find out whether she floats.</p>
+			<p>Coming soon is the Campaign: a sea map of 12 islands, where you sink pirates and ghost ships, keep friendly boats safe and face two giant bosses, the armored Iron Galleon and the Leviathan, a ghost ship inside a sea monster's bones. Beat a boss and its ship is yours in the sandbox, along with the weapon upgrades you earned on the way.</p>
+			<p>It is a one-time purchase with the whole game included. There are no ads, no in-app purchases and no timers. Boat skins, crew hats and avatars are earned by playing, never sold.</p>
 
 			<h2>Features</h2>
 			<ul>
-				<li><strong>Over 60 boats</strong>, including the Titanic and her sisters Britannic and Lusitania, giant Roman Nemi ships, a car ferry whose cars break loose, an offshore oil rig and a Munitions Ship that goes up like a nuke.</li>
+				<li><strong>Over 60 boats</strong>, including the Titanic and her sisters Olympic, Britannic and Lusitania, giant Roman Nemi ships, a car ferry whose cars break loose, an offshore oil rig and a Munitions Ship that goes up like a nuke.</li>
+				<li><strong>Ship Builder:</strong> draw a ship block by block or with the magic wand, alone or with friends, then launch it into the same sea as everything else.</li>
 				<li><strong>Real destruction:</strong> cell-by-cell flooding and buoyancy, spreading fire, dents and falling plates, snapping masts, torn sails and cargo that slides overboard.</li>
 				<li><strong>Disasters and weather:</strong> tsunamis that split the seafloor, storms, hurricanes, tornadoes, fog, snow and lava.</li>
 				<li><strong>A living sea:</strong> a crew with personalities who rescue swimmers and fight fires with buckets, plus sharks, whales, dolphins, seagulls and a giant squid.</li>
-				<li><strong>The Campaign:</strong> 12 islands, two giant bosses, pirates that hunt friendly boats and ghosts that take over ships. Win gold and pennants to make your weapons stronger, in the sandbox too.</li>
-				<li><strong>Five ways to play:</strong> Sandbox (with a 30-second rewind), Campaign, Arcade, Versus and Battleship. Play solo against Deckhand, Captain and Admiral bots, or with 2 to 4 friends online or nearby.</li>
+				<li><strong>Four ways to play:</strong> Sandbox (with a 30-second rewind), Arcade, Versus and Battleship. Play solo against Deckhand, Captain and Admiral bots, or with 2 to 4 friends online or nearby.</li>
 				<li><strong>Earned, never bought:</strong> gold and diamonds from play unlock dozens of boat skins, such as a solid-gold El Dorado clipper, and pour onto your own treasure island.</li>
 				<li><strong>Seasonal events:</strong> Christmas brings Snowball Arcade with elves, Santa's sleigh and festive skins; New Year brings Fireworks Arcade.</li>
+				<li><strong>The Campaign:</strong> <span class="soon">Coming soon</span> 12 islands, two giant bosses, pirates that hunt friendly boats and ghosts that take over ships. Win gold and pennants to make your weapons stronger, in the sandbox too.</li>
+				<li><strong>Automatic clips:</strong> <span class="soon">Coming soon</span> The game films your best sinkings, ready to watch back and share.</li>
 			</ul>
 
 			<h2>Trailer</h2>
@@ -123,18 +155,18 @@
 			<p>30 seconds, 1920 × 886, captured in the game. Free to embed or re-cut for coverage.</p>
 
 			<h2>Screenshots</h2>
-			<p>Full-resolution iPhone captures (2868 × 1320). iPad captures (2752 × 2064) are in the zip.</p>
+			<p>Full-resolution iPhone captures (2868 × 1320). iPad captures (2752 × 2064) are in the zip, along with the clips from the top of this page. All of them show the coming update.</p>
 			<div class="shots">
-				<a href="/scuttle/press/screenshots/iphone/01-main-menu.png"><img loading="lazy" src="/scuttle/press/screenshots/01-main-menu-thumb.jpg?v=2" alt="Title screen with the menu: Play Sandbox, Campaign, Arcade, Treasure" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/02-leviathan.png"><img loading="lazy" src="/scuttle/press/screenshots/02-leviathan-thumb.jpg" alt="The Leviathan, a giant ghostly Campaign boss, under missile fire" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/03-campaign-map.png"><img loading="lazy" src="/scuttle/press/screenshots/03-campaign-map-thumb.jpg" alt="The Campaign map, with sunny islands on the left and haunted ones on the right" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/04-boat-drawer.png"><img loading="lazy" src="/scuttle/press/screenshots/04-boat-drawer-thumb.jpg" alt="The boat drawer open on the capital ships: cruise liner, Titanic, Britannic, Olympic" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/05-treasure-hoard.png"><img loading="lazy" src="/scuttle/press/screenshots/05-treasure-hoard-thumb.jpg" alt="A treasure island piled with earned gold, with boats parked on top" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/06-titanic-split.png"><img loading="lazy" src="/scuttle/press/screenshots/06-titanic-split-thumb.jpg" alt="The Titanic broken in two at dusk, with explosions in the gap" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/07-tsunami-seafloor.png"><img loading="lazy" src="/scuttle/press/screenshots/07-tsunami-seafloor-thumb.jpg" alt="A cruise liner tipping over on a tsunami" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/08-nuke.png"><img loading="lazy" src="/scuttle/press/screenshots/08-nuke-thumb.jpg" alt="A nuke going off between a battleship and a tanker" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/09-coop-arcade-blast.png"><img loading="lazy" src="/scuttle/press/screenshots/09-coop-arcade-blast-thumb.jpg" alt="Four-player co-op Arcade blowing up an aircraft carrier" width="960" height="442"></a>
-				<a href="/scuttle/press/screenshots/iphone/10-pay-once-storm.png"><img loading="lazy" src="/scuttle/press/screenshots/10-pay-once-storm-thumb.jpg?v=2" alt="An ocean liner burning in a rain storm" width="960" height="442"></a>
+				<figure><a href="/scuttle/press/screenshots/iphone/01-main-menu.png"><img loading="lazy" src="/scuttle/press/screenshots/01-main-menu-thumb.jpg?v=2" alt="Title screen with the menu: Play Sandbox, Campaign, Arcade, Treasure" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/02-titanic-split.png"><img loading="lazy" src="/scuttle/press/screenshots/02-titanic-split-thumb.jpg" alt="The Titanic broken in two at dusk, with explosions in the gap" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/04-boat-drawer.png"><img loading="lazy" src="/scuttle/press/screenshots/04-boat-drawer-thumb.jpg" alt="The boat drawer open on the capital ships: cruise liner, Titanic, Britannic, Olympic" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/05-nuke.png"><img loading="lazy" src="/scuttle/press/screenshots/05-nuke-thumb.jpg" alt="A nuke going off between a battleship and a tanker" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/06-tsunami-seafloor.png"><img loading="lazy" src="/scuttle/press/screenshots/06-tsunami-seafloor-thumb.jpg" alt="A cruise liner tipping over on a tsunami" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/07-leviathan.png"><img loading="lazy" src="/scuttle/press/screenshots/07-leviathan-thumb.jpg" alt="The Leviathan, a giant ghostly Campaign boss, under missile fire" width="960" height="442"></a> <figcaption><span class="soon" style="margin-left:0">Coming soon</span></figcaption></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/08-campaign-map.png"><img loading="lazy" src="/scuttle/press/screenshots/08-campaign-map-thumb.jpg" alt="The Campaign map, with sunny islands on the left and haunted ones on the right" width="960" height="442"></a> <figcaption><span class="soon" style="margin-left:0">Coming soon</span></figcaption></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/09-coop-arcade-blast.png"><img loading="lazy" src="/scuttle/press/screenshots/09-coop-arcade-blast-thumb.jpg" alt="Four-player co-op Arcade blowing up an aircraft carrier" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/10-pay-once-storm.png"><img loading="lazy" src="/scuttle/press/screenshots/10-pay-once-storm-thumb.jpg?v=2" alt="An ocean liner burning in a rain storm" width="960" height="442"></a></figure>
+				<figure><a href="/scuttle/press/screenshots/iphone/11-treasure-hoard.png"><img loading="lazy" src="/scuttle/press/screenshots/11-treasure-hoard-thumb.jpg" alt="A treasure island piled with earned gold, with boats parked on top" width="960" height="442"></a></figure>
 			</div>
 
 			<h2>Logo and icon</h2>
@@ -145,7 +177,7 @@
 			<p>The art is pixel art: when you resize it, use nearest-neighbour scaling so it stays crisp.</p>
 
 			<h2>About the developer</h2>
-			<p>Chesley Brown is a software developer in Canada who builds Scuttle solo. The game started as a question about what a pixel-art water simulation could do on a phone, and grew into over 60 boats, five modes and a sea full of life. It has been updated almost every week since launch, often with ideas from players' reviews.</p>
+			<p>Chesley Brown is a software developer in Canada who builds Scuttle solo. The game started as a question about what a pixel-art water simulation could do on a phone, and grew into over 60 boats, a ship builder and a sea full of life. It has been updated almost every week since launch, often with ideas from players' reviews.</p>
 
 			<h2>Contact</h2>
 			<p>For promo codes, interviews, TestFlight access or anything else, email <a href="mailto:me@chesleybrown.ca">me@chesleybrown.ca</a>.</p>
